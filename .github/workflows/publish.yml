@@ -1,0 +1,34 @@
+name: Publish to Chocolatey
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Pack
+        shell: pwsh
+        run: choco pack pq-doctor.nuspec
+      - name: Check package contents
+        shell: pwsh
+        run: |
+          Get-ChildItem *.nupkg
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path pq-doctor.0.20.1.nupkg))
+          $zip.Entries | ForEach-Object { $_.FullName }
+          $zip.Dispose()
+      - name: Push
+        shell: pwsh
+        env:
+          CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_API_KEY }}
+        run: |
+          if (-not $env:CHOCOLATEY_API_KEY) { throw 'CHOCOLATEY_API_KEY secret is not set' }
+          choco push pq-doctor.0.20.1.nupkg `
+            --source https://push.chocolatey.org/ `
+            --api-key $env:CHOCOLATEY_API_KEY `
+            --force --no-progress
