@@ -13,5 +13,5 @@ choco pack pq-doctor.nuspec
 Requires a Chocolatey Community Repository API key (`choco apikey`):
 
 ```powershell
-choco push pq-doctor.0.24.0.nupkg --source https://push.chocolatey.org/ --api-key $env:CHOCOLATEY_API_KEY
+choco push pq-doctor.0.25.0.nupkg --source https://push.chocolatey.org/ --api-key $env:CHOCOLATEY_API_KEY
 ```

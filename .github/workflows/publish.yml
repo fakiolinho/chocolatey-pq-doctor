@@ -19,7 +19,7 @@ jobs:
         run: |
           Get-ChildItem *.nupkg
           Add-Type -AssemblyName System.IO.Compression.FileSystem
-          $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path pq-doctor.0.24.0.nupkg))
+          $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path pq-doctor.0.25.0.nupkg))
           $zip.Entries | ForEach-Object { $_.FullName }
           $zip.Dispose()
       - name: Push
@@ -28,7 +28,7 @@ jobs:
           CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_API_KEY }}
         run: |
           if (-not $env:CHOCOLATEY_API_KEY) { throw 'CHOCOLATEY_API_KEY secret is not set' }
-          choco push pq-doctor.0.24.0.nupkg `
+          choco push pq-doctor.0.25.0.nupkg `
             --source https://push.chocolatey.org/ `
             --api-key $env:CHOCOLATEY_API_KEY `
             --force --no-progress

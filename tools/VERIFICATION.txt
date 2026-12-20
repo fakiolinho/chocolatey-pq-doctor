@@ -5,12 +5,12 @@ in verifying that this package's contents are trustworthy.
 The installer downloads the official release archive from GitHub:
 
 x64:
-https://github.com/fakiolinho/pq-doctor/releases/download/v0.24.0/pq-doctor-x86_64-pc-windows-msvc.zip
-SHA256: 0a315c4877262dbc55f620b8677b14252d2f2e360d1b37fd663044ef14a51b6f
+https://github.com/fakiolinho/pq-doctor/releases/download/v0.25.0/pq-doctor-x86_64-pc-windows-msvc.zip
+SHA256: 6bc993656d0b4b189431aa65ef483fde6438dfe488f0484b25263ab78db6f3d4
 
 arm64:
-https://github.com/fakiolinho/pq-doctor/releases/download/v0.24.0/pq-doctor-aarch64-pc-windows-msvc.zip
-SHA256: 322c6c391949e9de20877cbbdbae52f922a861a73adc943ea27c009c93ebc070
+https://github.com/fakiolinho/pq-doctor/releases/download/v0.25.0/pq-doctor-aarch64-pc-windows-msvc.zip
+SHA256: 8a322eb1fd6b529576b3aab88ff2dc06c3e563acd59ddb252dd1ebc996a65291
 
 Both archives contain pq-doctor.exe at the root; the checksums match the
 release's SHA256SUMS.
