@@ -3,10 +3,11 @@
   <metadata>
     <id>pq-doctor</id>
     <version>0.26.0</version>
-    <title>pq-doctor</title>
+    <title>pq-doctor - Post-Quantum Readiness Audit</title>
     <authors>Marios Fakiolas</authors>
     <owners>fakiolinho</owners>
     <projectUrl>https://fakiolinho.github.io/pq-doctor/</projectUrl>
+    <iconUrl>https://raw.githubusercontent.com/fakiolinho/chocolatey-pq-doctor/main/pq-doctor.png</iconUrl>
     <packageSourceUrl>https://github.com/fakiolinho/chocolatey-pq-doctor</packageSourceUrl>
     <projectSourceUrl>https://github.com/fakiolinho/pq-doctor</projectSourceUrl>
     <docsUrl>https://fakiolinho.github.io/pq-doctor/</docsUrl>
