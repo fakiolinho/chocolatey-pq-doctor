@@ -7,7 +7,7 @@
     <authors>Marios Fakiolas</authors>
     <owners>fakiolinho</owners>
     <projectUrl>https://fakiolinho.github.io/pq-doctor/</projectUrl>
-    <iconUrl>https://raw.githubusercontent.com/fakiolinho/chocolatey-pq-doctor/main/pq-doctor.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/fakiolinho/chocolatey-pq-doctor@c7594a62fd16a18f13782e319160e425f2a0c059/pq-doctor.png</iconUrl>
     <packageSourceUrl>https://github.com/fakiolinho/chocolatey-pq-doctor</packageSourceUrl>
     <projectSourceUrl>https://github.com/fakiolinho/pq-doctor</projectSourceUrl>
     <docsUrl>https://fakiolinho.github.io/pq-doctor/</docsUrl>
