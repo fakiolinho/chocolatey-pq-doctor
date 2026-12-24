@@ -39,8 +39,8 @@ jobs:
           $version = ([xml](Get-Content pq-doctor.nuspec)).package.metadata.version
           $base = "https://github.com/fakiolinho/pq-doctor/releases/download/v$version"
           $archives = @{
-            'x64' = @{ file = 'pq-doctor-x86_64-pc-windows-msvc.zip'; sha256 = '835bcaa4469a58fb3842a56ef03e64f7f614c756d9224ad239f8342f9a2e65eb' }
-            'arm64' = @{ file = 'pq-doctor-aarch64-pc-windows-msvc.zip'; sha256 = 'f894e6c456d2f055dc901719e8d535be4fd1b57a4aaac5591a1603c6d2f4ad45' }
+            'x64' = @{ file = 'pq-doctor-x86_64-pc-windows-msvc.zip'; sha256 = 'cc53b636280e4c376085cec201395622c159349fa23044075a9c2d75b662b5a6' }
+            'arm64' = @{ file = 'pq-doctor-aarch64-pc-windows-msvc.zip'; sha256 = '9ef6248ffbdef7118b7f1e1292b9959515ddd8bb1b95b79ad9a161cf008b0377' }
           }
           foreach ($arch in $archives.Keys) {
             $info = $archives[$arch]
