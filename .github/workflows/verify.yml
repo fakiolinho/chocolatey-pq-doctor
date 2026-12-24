@@ -39,8 +39,8 @@ jobs:
           $version = ([xml](Get-Content pq-doctor.nuspec)).package.metadata.version
           $base = "https://github.com/fakiolinho/pq-doctor/releases/download/v$version"
           $archives = @{
-            'x64' = @{ file = 'pq-doctor-x86_64-pc-windows-msvc.zip'; sha256 = 'ca5d80c76e4273cc6d1041e4f69f59e59069cf19c50c298e48f54f0c3c511b82' }
-            'arm64' = @{ file = 'pq-doctor-aarch64-pc-windows-msvc.zip'; sha256 = '937c72990f612b52ce6d804f0732ab4ac763d6b583246cbe91d088ee659fb34f' }
+            'x64' = @{ file = 'pq-doctor-x86_64-pc-windows-msvc.zip'; sha256 = '68d6da8c93c18a119dcacdfe11cd73163fb509d0bf7fd0e15d8cf21ed1ea892b' }
+            'arm64' = @{ file = 'pq-doctor-aarch64-pc-windows-msvc.zip'; sha256 = 'be3004cd690b87ac51b95e8ec00ff611f8a05b0090c1644f56bcaaa866cc6be2' }
           }
           foreach ($arch in $archives.Keys) {
             $info = $archives[$arch]
@@ -76,5 +76,11 @@ jobs:
         if: always()
         shell: pwsh
         run: |
-          choco uninstall pq-doctor -y --no-progress
+          $installed = choco list --local-only --exact pq-doctor --limit-output
+          if ($installed -match '^pq-doctor\|') {
+            choco uninstall pq-doctor -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw "choco uninstall failed ($LASTEXITCODE)" }
+          } elseif (Get-Command pq-doctor -ErrorAction SilentlyContinue) {
+            throw 'pq-doctor shim present without an installed package'
+          }
           if (Get-Command pq-doctor -ErrorAction SilentlyContinue) { throw 'pq-doctor shim still present after uninstall' }
