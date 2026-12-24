@@ -1,0 +1,79 @@
+name: Verify package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - pq-doctor.nuspec
+      - tools/**
+      - .github/workflows/verify.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Pack
+        shell: pwsh
+        run: |
+          choco pack pq-doctor.nuspec
+          if ($LASTEXITCODE -ne 0) { throw "choco pack failed ($LASTEXITCODE)" }
+          $version = ([xml](Get-Content pq-doctor.nuspec)).package.metadata.version
+          $nupkg = "pq-doctor.$version.nupkg"
+          if (-not (Test-Path $nupkg)) { throw "missing $nupkg" }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $nupkg))
+          $entries = $zip.Entries | ForEach-Object { $_.FullName }
+          $zip.Dispose()
+          foreach ($required in @('pq-doctor.nuspec', 'tools/chocolateyInstall.ps1')) {
+            if ($entries -notcontains $required) { throw "nupkg missing $required" }
+          }
+      - name: Verify release archives and checksums
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content pq-doctor.nuspec)).package.metadata.version
+          $base = "https://github.com/fakiolinho/pq-doctor/releases/download/v$version"
+          $archives = @{
+            'x64' = @{ file = 'pq-doctor-x86_64-pc-windows-msvc.zip'; sha256 = 'ca5d80c76e4273cc6d1041e4f69f59e59069cf19c50c298e48f54f0c3c511b82' }
+            'arm64' = @{ file = 'pq-doctor-aarch64-pc-windows-msvc.zip'; sha256 = '937c72990f612b52ce6d804f0732ab4ac763d6b583246cbe91d088ee659fb34f' }
+          }
+          foreach ($arch in $archives.Keys) {
+            $info = $archives[$arch]
+            $path = Join-Path $env:RUNNER_TEMP $info.file
+            Invoke-WebRequest -Uri "$base/$($info.file)" -OutFile $path
+            $hash = (Get-FileHash -Algorithm SHA256 $path).Hash.ToLowerInvariant()
+            if ($hash -ne $info.sha256) { throw "$arch checksum mismatch: $hash" }
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            $zip = [IO.Compression.ZipFile]::OpenRead($path)
+            $hasExe = ($zip.Entries | Where-Object { $_.FullName -eq 'pq-doctor.exe' }).Count -gt 0
+            $zip.Dispose()
+            if (-not $hasExe) { throw "$arch archive missing pq-doctor.exe" }
+            Remove-Item $path -Force
+          }
+      - name: Install from local package and verify
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content pq-doctor.nuspec)).package.metadata.version
+          $feed = Join-Path (Get-Location) 'feed'
+          New-Item -ItemType Directory -Force $feed | Out-Null
+          Copy-Item "pq-doctor.$version.nupkg" $feed
+          choco install pq-doctor --version $version --source $feed --force --no-progress -y
+          if ($LASTEXITCODE -ne 0) { throw "choco install failed ($LASTEXITCODE)" }
+          $cmd = Get-Command pq-doctor -ErrorAction SilentlyContinue
+          if (-not $cmd) { throw 'pq-doctor shim was not created on PATH' }
+          pq-doctor --version
+          if ($LASTEXITCODE -ne 0) { throw "pq-doctor --version failed ($LASTEXITCODE)" }
+          $audit = & pq-doctor --offline --brief 2>&1
+          if ($LASTEXITCODE -notin 0, 2) { throw "pq-doctor --offline --brief failed ($LASTEXITCODE)`n$audit" }
+          $audit | Write-Host
+          if (-not ($audit -match 'layers checked')) { throw "unexpected audit output:`n$audit" }
+      - name: Uninstall package
+        if: always()
+        shell: pwsh
+        run: |
+          choco uninstall pq-doctor -y --no-progress
+          if (Get-Command pq-doctor -ErrorAction SilentlyContinue) { throw 'pq-doctor shim still present after uninstall' }
