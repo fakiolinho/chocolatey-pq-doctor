@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>pq-doctor</id>
-    <version>0.59.0</version>
+    <version>0.61.0</version>
     <title>pq-doctor - Post-Quantum Readiness Audit</title>
     <authors>Marios Fakiolas</authors>
     <copyright>Copyright 2026 Marios Fakiolas</copyright>
@@ -18,7 +18,7 @@
     <tags>pq-doctor post-quantum ml-kem tls ssh security cryptography cli</tags>
     <summary>Post-quantum readiness audit for hosts, endpoints, containers, Kubernetes and clouds</summary>
     <description>pq-doctor checks whether each layer of a machine or service negotiates hybrid ML-KEM key exchange (X25519MLKEM768 in TLS, mlkem768x25519-sha256 in SSH), the protection against "harvest now, decrypt later". It audits TLS, SSH, outbound runtimes, databases, tunnels, containers, Kubernetes services and cloud accounts, prints a verdict for every layer and a fix plan (pq-doctor heal). It can also emit a CycloneDX 1.6 CBOM. It changes nothing itself.</description>
-    <releaseNotes>https://github.com/fakiolinho/pq-doctor/releases/tag/v0.59.0</releaseNotes>
+    <releaseNotes>https://github.com/fakiolinho/pq-doctor/releases/tag/v0.61.0</releaseNotes>
   </metadata>
   <files>
     <file src="tools\**" target="tools" />
