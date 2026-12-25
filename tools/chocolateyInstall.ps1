@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 
 $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
-$version = '0.57.0'
+$version = '0.58.0'
 $baseUrl = "https://github.com/fakiolinho/pq-doctor/releases/download/v$version"
 
 $processor = $env:PROCESSOR_ARCHITEW6432
@@ -9,10 +9,10 @@ if (-not $processor) { $processor = $env:PROCESSOR_ARCHITECTURE }
 
 if ($processor -eq 'ARM64') {
   $url = "$baseUrl/pq-doctor-aarch64-pc-windows-msvc.zip"
-  $checksum = '9ef6248ffbdef7118b7f1e1292b9959515ddd8bb1b95b79ad9a161cf008b0377'
+  $checksum = '50da58cfb8b6886d3b2a8ccd6f30a1e36ac6b8d6365df2abf20195c81d328911'
 } else {
   $url = "$baseUrl/pq-doctor-x86_64-pc-windows-msvc.zip"
-  $checksum = 'cc53b636280e4c376085cec201395622c159349fa23044075a9c2d75b662b5a6'
+  $checksum = '752d3428dafc695162fdff3d039840405a31b14cc69a78384911e58d46badac2'
 }
 
 Install-ChocolateyZipPackage `
